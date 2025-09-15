@@ -17,12 +17,20 @@ let BrandsService = class BrandsService {
     constructor(prisma) {
         this.prisma = prisma;
     }
-    create(body) {
+    async create(newvbrand) {
+        return await this.prisma.brand.create({
+            data: {
+                name: newvbrand.name
+            }
+        });
     }
     findAll() {
         return this.prisma.brand.findMany();
     }
-    findOne(id) {
+    async findOne(id) {
+        return await this.prisma.brand.findFirst({
+            where: { id_brand: id }
+        });
     }
     update(id, updateBrandDto) {
     }

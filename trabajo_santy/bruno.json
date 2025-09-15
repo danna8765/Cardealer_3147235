@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "trabajo_santy",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

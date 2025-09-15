@@ -13,7 +13,12 @@ export class BrandsService {
   //private: solo se puede usar al interior de la clase con this
   
   //Añadir al arreglo de brands la brand que esta llegando por el body
-  create(body) {
+   async create(newvbrand:CreateBrandDto) {
+    return await this.prisma.brand.create({
+      data:{
+        name:newvbrand.name
+      }
+    })
     
   }
 
@@ -24,9 +29,10 @@ export class BrandsService {
   }
 
     //buscar la brand por id:
-  findOne(id: number) {
-    
-
+  async findOne(id: number) {
+    return await this.prisma.brand.findFirst({
+      where: {id_brand:id}
+    })
   }
 
   update(id: number, updateBrandDto: UpdateBrandDto) {
