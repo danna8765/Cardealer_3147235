@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { HttpException, Injectable } from '@nestjs/common';
 import { CreateCarDto } from './dto/create-car.dto';
 import { Prisma } from 'generated/prisma';
 import { PrismaService } from 'src/prisma/prisma.service';
@@ -10,6 +10,21 @@ export class CarService {
     constructor(private prisma:PrismaService) {}
 
     async create(newCar: CreateCarDto){
+        //validacion Logica de negocio
+        // La placa no puede estar repetida
+        let existe = await 
+        this.
+        prisma.
+        car.
+        findFirst({
+            where:{plate:newCar.plate}
+        })
+
+        if(existe){
+            throw new HttpException
+            ('La placa ya existe', 400);
+        }
+        else {
         return await this.prisma.car.create({
             data: {
                 plate: newCar.plate,
@@ -20,6 +35,7 @@ export class CarService {
                     connect:{id_brand:newCar.brand_id}
                 }
         }}) 
+    }
     }
 
 }
