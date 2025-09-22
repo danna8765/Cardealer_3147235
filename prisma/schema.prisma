@@ -49,13 +49,13 @@ model factura{
   fecha DateTime
   total Decimal
 }
- 
- model product{
+
+model product{
   id_product Int @id @default(autoincrement())
   name String
   description String
   price Decimal
- }
+}
 
 //AUTH schemas
 model estado {
@@ -65,9 +65,9 @@ model estado {
 }
 
 model usuario{
-   id Int @id @default(autoincrement())
-   username String
-   password String
-   estado_id Int @default(1)
+  id Int @id @default(autoincrement())
+  username String
+  password String
+  estado_id Int @default(1)
   estado estado @relation(fields: [estado_id],references: [id])
 }

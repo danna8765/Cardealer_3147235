@@ -16,9 +16,10 @@ export class CarService {
                 release_date: new Date(newCar.release_date),
                 is_available: newCar.is_available,
                 price: newCar.price,
-                brand_id: newCar.brand_id
-            }
-        })
+                brand:{
+                    connect:{id_brand:newCar.brand_id}
+                }
+        }}) 
     }
 
 }

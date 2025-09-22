@@ -1,0 +1,25 @@
+meta {
+  name: Registrar nuevo carro
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:3010/cars
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "plate":"XCR-BRR",
+    "release_date": "2024-03-15",
+    "is_available": true, 
+    "price": 1000.9,
+    "brand_id": 3
+  }
+}
+
+settings {
+  encodeUrl: true
+}
